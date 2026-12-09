@@ -7,6 +7,7 @@ from builtin_interfaces.msg import Time
 from cv_bridge import CvBridge
 from geometry_msgs.msg import PoseStamped, TransformStamped
 from rclpy.node import Node
+from rcl_interfaces.msg import ParameterDescriptor
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image
 from tf2_ros import TransformBroadcaster
@@ -40,13 +41,24 @@ class CupTrackingNode(Node):
             "tracking_config": "config/cup_tracking.yaml",
             "sync_slop_seconds": 0.04,
             "sync_queue_size": 10,
+            "symmetry_flip": False,
         }
         for name, value in defaults.items():
             self.declare_parameter(name, value)
+        # sim2real objects.yaml 과 같은 키. [0,0,0] = 대칭 아님(끔). 켜면 FP++ 내부 자세의 축 둘레 twist 를 고정한다.
+        # 정수 [0, 0, 1]·10 도 받도록 타입을 고정하지 않고 아래에서 float 로 바꾼다
+        loose = ParameterDescriptor(dynamic_typing=True)
+        for name, value in (("symmetry_axis", [0.0, 0.0, 0.0]), ("symmetry_step_deg", 10.0),
+                            ("symmetry_ref_up", [0.0, -1.0, 0.0])):
+            self.declare_parameter(name, value, loose)
         get = lambda name: self.get_parameter(name).value
         config = TrackingConfig.from_yaml(get("tracking_config"))
         self.manager = TrackingManager(
-            FoundationPosePlusPlusAdapter(),
+            FoundationPosePlusPlusAdapter(
+                symmetry_axis=[float(v) for v in get("symmetry_axis")],
+                symmetry_flip=bool(get("symmetry_flip")),
+                symmetry_step_deg=float(get("symmetry_step_deg")),
+                symmetry_ref_up=[float(v) for v in get("symmetry_ref_up")]),
             YoloCupDetector(get("yolo_weights"), get("cup_class_id"),
                             get("yolo_confidence"), pick=get("detection_pick")),
             MeshSpec(get("mesh_path"), get("mesh_scale_to_meters")), config)
