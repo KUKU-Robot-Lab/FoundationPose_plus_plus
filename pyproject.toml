@@ -15,6 +15,7 @@ yolo = ["ultralytics>=8.2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]   # bare `pytest` (pre-push hook) imports the package from the repo root
 addopts = "-ra"
 
 [tool.setuptools.packages.find]
