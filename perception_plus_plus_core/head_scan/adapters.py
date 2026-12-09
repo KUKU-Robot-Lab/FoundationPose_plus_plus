@@ -90,7 +90,7 @@ class SshCamera:
             remote = f"/tmp/locate_frame_{uuid.uuid4().hex[:8]}.npz"
             local = Path("/tmp") / Path(remote).name
             cap = run(["ssh", "-o", "BatchMode=yes", self.host,
-                       f"cd ~/rl_ws/sim2real && source scripts/vision/common.sh && cd ~/rl_ws/perception_plus_plus && "
+                       f"cd ~/rl_ws/sim2real && source scripts/vision/common.sh && cd \"$PPP\" && "
                        f"python3 scripts/save_color_frame.py --out {remote}"], timeout=60)
             if cap.returncode != 0 or run(["scp", "-q", f"{self.host}:{remote}", str(local)]).returncode != 0:
                 raise RuntimeError(f"영상을 못 받았다: {cap.stderr[-200:]}")

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path[:0] = ["/home/user/rl_ws/perception_plus_plus", "/home/user/rl_ws/perception_plus_plus/scripts/analysis"]
+sys.path[:0] = ["/home/user/vision/FoundationPose_plus_plus", "/home/user/vision/FoundationPose_plus_plus/scripts/analysis"]
 import cad_calibrate as C  # noqa: E402
 
 from perception_plus_plus_core.head_scan import head_fk, refit  # noqa: E402

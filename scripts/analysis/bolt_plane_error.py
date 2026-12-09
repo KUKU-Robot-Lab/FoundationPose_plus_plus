@@ -3,7 +3,7 @@
 import json, sys, math
 from pathlib import Path
 import numpy as np, cv2
-sys.path[:0] = ["/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/calib", "/home/user/rl_ws/perception_plus_plus"]
+sys.path[:0] = ["/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/calib", "/home/user/vision/FoundationPose_plus_plus"]
 import table_cad_extrinsics as T
 from cup_pose_relay import load_extrinsics
 from perception_plus_plus_core.head_scan import head_fk

@@ -11,8 +11,8 @@ import cv2
 import numpy as np
 from scipy.optimize import least_squares
 
-sys.path[:0] = ["/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/calib", "/home/user/rl_ws/perception_plus_plus",
-                "/home/user/rl_ws/perception_plus_plus/scripts/analysis"]
+sys.path[:0] = ["/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/calib", "/home/user/vision/FoundationPose_plus_plus",
+                "/home/user/vision/FoundationPose_plus_plus/scripts/analysis"]
 import refine_head_handeye as R  # noqa: E402
 
 from perception_plus_plus_core.head_scan import board_consistency as bc, head_fk  # noqa: E402

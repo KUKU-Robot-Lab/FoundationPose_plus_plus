@@ -157,7 +157,7 @@ def execute(args, poses) -> int:
             frame = args.out_dir / f"frame_{i}.npz"
             remote = f"/tmp/survey_frame_{i}.npz"
             cap = run(["ssh", "-o", "BatchMode=yes", args.vision_host,
-                       f"cd ~/rl_ws/sim2real && source scripts/vision/common.sh && cd ~/rl_ws/perception_plus_plus && python3 scripts/save_color_frame.py --out {remote}"], timeout=60)
+                       f"cd ~/rl_ws/sim2real && source scripts/vision/common.sh && cd \"$PPP\" && python3 scripts/save_color_frame.py --out {remote}"], timeout=60)
             ok_frame = cap.returncode == 0 and run(["scp", "-q", f"{args.vision_host}:{remote}", str(frame)]).returncode == 0
             t_start = time.time()
             collector.begin(t_start - 1.0)

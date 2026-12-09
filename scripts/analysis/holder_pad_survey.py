@@ -6,10 +6,10 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path[:0] = ["/home/user/rl_ws/perception_plus_plus"]
+sys.path[:0] = ["/home/user/vision/FoundationPose_plus_plus"]
 from perception_plus_plus_core.head_scan import head_fk, holder_pad as hp  # noqa: E402
 
-CAND = Path("/home/user/rl_ws/perception_plus_plus/config/robot_camera_extrinsics/head_extrinsics_bolt_v3_candidate.yaml")
+CAND = Path("/home/user/vision/FoundationPose_plus_plus/config/robot_camera_extrinsics/head_extrinsics_bolt_v3_candidate.yaml")
 hits = []
 for d in map(Path, sys.argv[1:]):
     for r in json.load(open(d / "survey.json"))["records"]:

@@ -12,7 +12,7 @@
 set -e
 DOMAIN=126
 SIM=/home/usr/rl_ws/sim2real
-PPP=/home/usr/rl_ws/perception_plus_plus
+PPP="${PPP:-$HOME/vision/FoundationPose_plus_plus}"
 RELAY_DIR="$(cd "$(dirname "$0")/.." && pwd)/logs/relay"
 mkdir -p "$RELAY_DIR"
 

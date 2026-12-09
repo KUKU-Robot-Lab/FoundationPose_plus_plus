@@ -13,7 +13,7 @@ import numpy as np
 import trimesh
 from scipy.optimize import minimize
 
-sys.path[:0] = ["/home/user/rl_ws/perception_plus_plus", "/home/user/rl_ws/perception_plus_plus/scripts/analysis"]
+sys.path[:0] = ["/home/user/vision/FoundationPose_plus_plus", "/home/user/vision/FoundationPose_plus_plus/scripts/analysis"]
 import handeye_calibrate as H  # noqa: E402
 
 from perception_plus_plus_core.head_scan import head_fk, silhouette_fit as S, survey  # noqa: E402
@@ -45,7 +45,7 @@ def load(dirs):
             used = []
         if len(used) < H.MIN_BOLTS:
             continue
-        t0 = head_fk.t_base_cam(pan, tilt, H.Path("/home/user/rl_ws/perception_plus_plus/config/robot_camera_extrinsics/head_extrinsics_bolt_v3_candidate.yaml"))
+        t0 = head_fk.t_base_cam(pan, tilt, H.Path("/home/user/vision/FoundationPose_plus_plus/config/robot_camera_extrinsics/head_extrinsics_bolt_v3_candidate.yaml"))
         cups = {}
         for name, raw in rf["raw_cam"].items():
             h0, hue = OBJECTS[name][1:]

@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 from scipy.optimize import least_squares
 
-sys.path[:0] = ["/home/user/rl_ws/perception_plus_plus", "/home/user/rl_ws/perception_plus_plus/scripts/analysis"]
+sys.path[:0] = ["/home/user/vision/FoundationPose_plus_plus", "/home/user/vision/FoundationPose_plus_plus/scripts/analysis"]
 import bolt_prior_detect as B  # noqa: E402
 import handeye_calibrate as H  # noqa: E402
 

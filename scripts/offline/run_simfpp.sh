@@ -6,7 +6,7 @@
 #   다름: ROS 를 띄우지 않음(--network none), 노드 대신 /workspace/sim_fpp/scripts/<script.py> 실행.
 set -eo pipefail
 TAG=${1:?tag}; SCRIPT=${2:?script}; shift 2
-PPP="$HOME/rl_ws/perception_plus_plus"
+PPP="${PPP:-$HOME/vision/FoundationPose_plus_plus}"
 SIM2REAL="$HOME/rl_ws/sim2real"
 WORK="$HOME/rl_ws/sim_fpp"
 IMAGE=perception-plus-plus:humble-cup

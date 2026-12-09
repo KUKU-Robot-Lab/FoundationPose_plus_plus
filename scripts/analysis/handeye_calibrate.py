@@ -14,7 +14,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 sys.path[:0] = ["/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/calib",
-                "/home/user/rl_ws/perception_plus_plus"]
+                "/home/user/vision/FoundationPose_plus_plus"]
 import table_cad_extrinsics as T  # noqa: E402
 
 from perception_plus_plus_core.head_scan import head_fk, survey  # noqa: E402
