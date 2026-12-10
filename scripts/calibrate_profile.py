@@ -189,7 +189,7 @@ def capture(args, run_dir: Path, base: np.ndarray, log) -> Path:
     base_hand_eye.write_text(_yaml_matrix(base), encoding="utf-8")
     camera_yaml.write_text(MCE.render(MCE.DEFAULT_BASE.read_text(encoding="utf-8"), 0.0, args.tilt, base_hand_eye), encoding="utf-8")
     log(f"tilt {args.tilt:+g} 용 camera extrinsics 를 만들었다: {camera_yaml}")
-    subprocess.run(["ssh", "-o", "BatchMode=yes", args.vision_host, "cd ~/rl_ws/sim2real && bash scripts/vision/fpp_down.sh all"], capture_output=True, timeout=60)
+    subprocess.run(["ssh", "-o", "BatchMode=yes", args.vision_host, "cd ~/drl_s2r && bash scripts/vision/fpp_down.sh all"], capture_output=True, timeout=60)
     poses = ";".join(f"{p:g},{t:g}" for p, t in [REF] + [(pan, args.tilt) for pan in args.pan_list])
     cmd = [sys.executable, str(HERE / "survey_head_poses.py"), f"--poses={poses}", "--camera-extrinsics", str(camera_yaml),
            "--out-dir", str(run_dir / "survey"), "--execute"]
@@ -215,7 +215,7 @@ def main() -> int:
     ap.add_argument("--execute", action="store_true", help="목을 움직여 촬영한다(사용자 허락 뒤)")
     args = ap.parse_args()
     args.pan_list = [float(v) for v in args.pans.split(",")]
-    run_dir = args.run_dir or Path.home() / "rl_ws/report/survey" / f"calib_{args.name}"
+    run_dir = args.run_dir or Path.home() / "learning_ws/report/survey" / f"calib_{args.name}"
     out = cpm.PROFILE_DIR / f"{args.name}.yaml"
     lines: list[str] = []
 

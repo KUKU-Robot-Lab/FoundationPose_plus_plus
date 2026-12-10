@@ -14,8 +14,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[2]), str(Path(__file__).resolve().parent), "/home/user/rl_ws/sim2real/scripts",
-                "/home/user/rl_ws/sim2real/scripts/nodes"]
+sys.path[:0] = [str(Path(__file__).resolve().parents[2]), str(Path(__file__).resolve().parent), "/home/user/drl_s2r/scripts",
+                "/home/user/drl_s2r/scripts/nodes"]
 import bolt_prior_detect as B  # noqa: E402
 from object_pose_node import PoseConverter  # noqa: E402
 from object_registry import DEFAULT_REGISTRY, load_registry  # noqa: E402

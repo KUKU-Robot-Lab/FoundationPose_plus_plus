@@ -6,7 +6,7 @@ import pytest
 from perception_plus_plus_core.head_scan import survey
 
 HEAD_HOME_OUT = """\
-설정 /home/user/rl_ws/sim2real/config/head_home.yaml
+설정 /home/user/drl_s2r/config/head_home.yaml
   pan(id=1) → +15.00° (tick 2218)
   tilt(id=2) → -20.00° (tick 1820)
 4s 정착 후 검증

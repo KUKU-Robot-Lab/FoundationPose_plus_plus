@@ -13,7 +13,7 @@
 # 목은 교정 자세(pan-90 / tilt280) 고정 유지 → global_camera_extrinsics.yaml 유효.
 set -e
 DOMAIN=126
-SIM=/home/usr/rl_ws/sim2real
+SIM=/home/usr/drl_s2r
 RELAY_DIR="$(cd "$(dirname "$0")/.." && pwd)/logs/relay"
 mkdir -p "$RELAY_DIR"
 

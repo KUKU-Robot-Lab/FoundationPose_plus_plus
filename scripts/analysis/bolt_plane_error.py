@@ -3,12 +3,12 @@
 import json, sys, math
 from pathlib import Path
 import numpy as np, cv2
-sys.path[:0] = ["/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/calib", "/home/user/vision/FoundationPose_plus_plus"]
+sys.path[:0] = ["/home/user/drl_s2r/scripts", "/home/user/drl_s2r/scripts/calib", "/home/user/vision/FoundationPose_plus_plus"]
 import table_cad_extrinsics as T
 from cup_pose_relay import load_extrinsics
 from perception_plus_plus_core.head_scan import head_fk
 D = Path(sys.argv[1]); holes = T.cad_holes()
-ext = load_extrinsics(Path("/home/user/rl_ws/sim2real/config/global_camera_extrinsics.yaml")); TA = T.T_from(ext.cam_pos, ext.cam_quat)
+ext = load_extrinsics(Path("/home/user/drl_s2r/config/global_camera_extrinsics.yaml")); TA = T.T_from(ext.cam_pos, ext.cam_quat)
 def backproject(Tbc, K, uv, z_plane):
     d = np.c_[(uv[:, 0] - K[0, 2]) / K[0, 0], (uv[:, 1] - K[1, 2]) / K[1, 1], np.ones(len(uv))]
     dr = d @ Tbc[:3, :3].T; o = Tbc[:3, 3]

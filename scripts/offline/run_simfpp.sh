@@ -7,8 +7,8 @@
 set -eo pipefail
 TAG=${1:?tag}; SCRIPT=${2:?script}; shift 2
 PPP="${PPP:-$HOME/vision/FoundationPose_plus_plus}"
-SIM2REAL="$HOME/rl_ws/sim2real"
-WORK="$HOME/rl_ws/sim_fpp"
+SIM2REAL="$HOME/drl_s2r"
+WORK="$HOME/learning_ws/sim_fpp"
 IMAGE=perception-plus-plus:humble-cup
 CACHE="$WORK/cache"   # 라이브 캐시(~/.cache/fpp)는 건드리지 않는다 — 처음 한 번 그곳에서 복사해 둠
 mkdir -p "$CACHE/torch" "$CACHE/warp"

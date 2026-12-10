@@ -11,7 +11,7 @@ SCRIPT = Path(__file__).resolve().parents[2] / "scripts/calibrate_profile.py"
 
 @pytest.fixture(scope="module")
 def cal():
-    if not Path("/home/user/rl_ws/sim2real/scripts/calib/table_cad_extrinsics.py").exists():
+    if not Path("/home/user/drl_s2r/scripts/calib/table_cad_extrinsics.py").exists():
         pytest.skip("sim2real 이 없는 환경")
     spec = importlib.util.spec_from_file_location("calibrate_profile_script", SCRIPT)
     module = importlib.util.module_from_spec(spec)

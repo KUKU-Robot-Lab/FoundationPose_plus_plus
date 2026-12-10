@@ -8,7 +8,7 @@ import sys
 
 import numpy as np
 
-sys.path[:0] = ["/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/calib"]
+sys.path[:0] = ["/home/user/drl_s2r/scripts", "/home/user/drl_s2r/scripts/calib"]
 import table_cad_extrinsics as T  # noqa: E402
 
 MAX_SHIFT_PX = 12.0

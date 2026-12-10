@@ -10,7 +10,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_PATH = Path.home() / "rl_ws/sim2real/scripts/calib_profile.py"
+_PATH = Path.home() / "drl_s2r/scripts/calib_profile.py"
 
 
 def _load():

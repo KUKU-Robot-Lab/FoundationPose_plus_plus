@@ -20,7 +20,7 @@ import numpy as np
 
 from . import locate, survey
 
-SIM2REAL = Path.home() / "rl_ws/sim2real"
+SIM2REAL = Path.home() / "drl_s2r"
 #: 목을 명령하는 스크립트 파일명 — 두 명령자가 동시에 목을 움직이면 안 된다. 팔 pd·손 노드는 목을 건드리지 않아 해당 없음.
 # head_joint_publisher.py 는 포트의 단독 소유자라 목록에서 제외한다(이동 요청은 한 번에 하나만 받고, 이동 중 새 요청은 busy 로 거절,
 # 다른 프로세스가 포트를 직접 열면 port_lock 이 거절한다). 이 목록은 그 위의 이른 경고다.
@@ -90,7 +90,7 @@ class SshCamera:
             remote = f"/tmp/locate_frame_{uuid.uuid4().hex[:8]}.npz"
             local = Path("/tmp") / Path(remote).name
             cap = run(["ssh", "-o", "BatchMode=yes", self.host,
-                       f"cd ~/rl_ws/sim2real && source scripts/vision/common.sh && cd \"$PPP\" && "
+                       f"cd ~/drl_s2r && source scripts/vision/common.sh && cd \"$PPP\" && "
                        f"python3 scripts/save_color_frame.py --out {remote}"], timeout=60)
             if cap.returncode != 0 or run(["scp", "-q", f"{self.host}:{remote}", str(local)]).returncode != 0:
                 raise RuntimeError(f"영상을 못 받았다: {cap.stderr[-200:]}")

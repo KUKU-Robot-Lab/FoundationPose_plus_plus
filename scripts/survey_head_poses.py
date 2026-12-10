@@ -102,7 +102,7 @@ def main() -> int:
     ap.add_argument("--poses", default=DEFAULT_POSES, help="'pan,tilt;pan,tilt' 인코더 deg")
     ap.add_argument("--objects", nargs="+", default=list(DEFAULT_OBJECTS))
     ap.add_argument("--max-tilt", type=float, default=survey.DEFAULT_MAX_TILT_DEG)
-    ap.add_argument("--sim2real", type=Path, default=Path.home() / "rl_ws/sim2real")
+    ap.add_argument("--sim2real", type=Path, default=Path.home() / "drl_s2r")
     ap.add_argument("--vision-host", default="vision-3090")
     ap.add_argument("--out-dir", type=Path, default=None)
     ap.add_argument("--camera-extrinsics", type=Path, default=None, help="FP++ 스냅샷·변환 노드에 줄 camera extrinsics yaml(기본: sim2real 기준 자세 파일)")
@@ -157,7 +157,7 @@ def execute(args, poses) -> int:
             frame = args.out_dir / f"frame_{i}.npz"
             remote = f"/tmp/survey_frame_{i}.npz"
             cap = run(["ssh", "-o", "BatchMode=yes", args.vision_host,
-                       f"cd ~/rl_ws/sim2real && source scripts/vision/common.sh && cd \"$PPP\" && python3 scripts/save_color_frame.py --out {remote}"], timeout=60)
+                       f"cd ~/drl_s2r && source scripts/vision/common.sh && cd \"$PPP\" && python3 scripts/save_color_frame.py --out {remote}"], timeout=60)
             ok_frame = cap.returncode == 0 and run(["scp", "-q", f"{args.vision_host}:{remote}", str(frame)]).returncode == 0
             t_start = time.time()
             collector.begin(t_start - 1.0)

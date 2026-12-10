@@ -12,7 +12,7 @@ import trimesh
 
 from .locate import ObjectSpec
 
-MESH_DIR = Path.home() / "rl_ws/sim2real/assets/meshes"
+MESH_DIR = Path.home() / "drl_s2r/assets/meshes"
 
 
 @dataclass(frozen=True)

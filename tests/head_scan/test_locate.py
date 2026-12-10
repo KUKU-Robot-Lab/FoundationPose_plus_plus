@@ -121,7 +121,7 @@ def test_find_head_commanders_matches_scripts_not_substrings_in_arguments():
     from perception_plus_plus_core.head_scan import adapters
 
     lines = [
-        "  100 /home/user/rl_ws/sim2real/.venv/bin/python /home/user/rl_ws/sim2real/scripts/head_home.py --execute",
+        "  100 /home/user/drl_s2r/.venv/bin/python /home/user/drl_s2r/scripts/head_home.py --execute",
         "  101 python3 scripts/survey_head_poses.py --execute",
         "  102 /bin/bash -c echo locate_object head_home.py in a quoted string",
         "  103 /usr/bin/python3 pd_node --ros-args",

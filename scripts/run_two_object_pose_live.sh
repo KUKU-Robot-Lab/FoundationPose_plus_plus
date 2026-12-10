@@ -11,7 +11,7 @@
 #   cup_class_id 를 75(vase)/41(cup) 로 바꿔 재기동. 그래도 안 되면 파인튜닝 필요.
 set -e
 DOMAIN=126
-SIM=/home/usr/rl_ws/sim2real
+SIM=/home/usr/drl_s2r
 PPP="${PPP:-$HOME/vision/FoundationPose_plus_plus}"
 RELAY_DIR="$(cd "$(dirname "$0")/.." && pwd)/logs/relay"
 mkdir -p "$RELAY_DIR"

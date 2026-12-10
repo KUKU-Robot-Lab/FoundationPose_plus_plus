@@ -28,8 +28,8 @@ SX, SY, SQUARE, MARKER = 7, 5, 0.030, 0.022
 N_CORNERS = (SX - 1) * (SY - 1)  # 24
 
 # ── 로봇 (RH56F1 오른손) ───────────────────────────────────────────────
-DEFAULT_URDF = Path("/home/user/rl_ws/urdf/generated/rl/openarm_bi_rh56f1_rl.urdf")
-ROBOT_CONTROL_SRC = "/home/user/rl_ws/robot_control/src"
+DEFAULT_URDF = Path("/home/user/r2s/robot_descriptions/generated/rl/openarm_bi_rh56f1_rl.urdf")
+ROBOT_CONTROL_SRC = "/home/user/robot_driver/src"
 BASE_LINK = "body_root"
 ARM_JOINTS = tuple(f"r_aj_{i}" for i in range(1, 8))
 TIP_LINK = "r_hl_index_tip"

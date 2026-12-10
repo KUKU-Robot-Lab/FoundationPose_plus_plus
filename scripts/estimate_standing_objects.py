@@ -14,7 +14,7 @@ import trimesh
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from perception_plus_plus_core.head_scan import head_fk, standing_pose, survey  # noqa: E402
 
-MESH_DIR = Path.home() / "rl_ws/sim2real/assets/meshes"
+MESH_DIR = Path.home() / "drl_s2r/assets/meshes"
 #: 물체 → (메시, 원점 높이 m, OpenCV hue) — sim2real config/objects.d 의 값(2026-10-13 확인)
 #: sim2real config/cup_holders.yaml 주석(2026-10-14 확인): 링 바깥 Ø80, 윗면 +30 mm, 받침 바닥 -30 mm, 컵 바닥(안쪽 바닥) -25 mm.
 HOLDER_ORIGIN_Z = 0.235

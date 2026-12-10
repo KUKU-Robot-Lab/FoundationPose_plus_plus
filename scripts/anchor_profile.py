@@ -25,7 +25,7 @@ import numpy as np
 import yaml
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent / "analysis"),
-                "/home/user/rl_ws/sim2real/scripts", "/home/user/rl_ws/sim2real/scripts/nodes"]
+                "/home/user/drl_s2r/scripts", "/home/user/drl_s2r/scripts/nodes"]
 import bolt_prior_detect as B  # noqa: E402
 from object_pose_node import PoseConverter  # noqa: E402
 from object_registry import DEFAULT_REGISTRY, load_registry  # noqa: E402
@@ -33,7 +33,7 @@ from object_registry import DEFAULT_REGISTRY, load_registry  # noqa: E402
 from perception_plus_plus_core.head_scan import calib_profile as cpm, head_fk, refit, survey  # noqa: E402
 
 Z = B.T.TABLE_TOP_Z
-STATIC_YAML = Path("/home/user/rl_ws/sim2real/config/global_camera_extrinsics.yaml")
+STATIC_YAML = Path("/home/user/drl_s2r/config/global_camera_extrinsics.yaml")
 
 
 def static_camera() -> np.ndarray:

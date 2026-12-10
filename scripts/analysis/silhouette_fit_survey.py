@@ -13,7 +13,7 @@ sys.path[:0] = ["/home/user/vision/FoundationPose_plus_plus"]
 from perception_plus_plus_core.head_scan import head_fk, silhouette_fit as S, survey  # noqa: E402
 
 CAND = Path("/home/user/vision/FoundationPose_plus_plus/config/robot_camera_extrinsics/head_extrinsics_bolt_v3_candidate.yaml")
-MESH_DIR = Path("/home/user/rl_ws/sim2real/assets/meshes")
+MESH_DIR = Path("/home/user/drl_s2r/assets/meshes")
 TABLE_Z = 0.205
 #: 물체 → (메시, CAD 원점 높이 m, OpenCV hue 중심) — sim2real config/objects.d 의 값(2026-10-13 확인)
 OBJECTS = {"source240_blue": ("source240_blue.obj", 0.085, 100.0), "shaker_c_orange": ("shaker_c.obj", 0.065, 12.0)}

@@ -1,6 +1,6 @@
 # robot camera extrinsics (copy, 2026-09-05)
 
-원본(진실원천)은 `rl_ws/sim2real/config/` 이다. FP++ 노드는 카메라 optical 프레임의 자세만 내고,
+원본(진실원천)은 `drl_s2r/config/` 이다. FP++ 노드는 카메라 optical 프레임의 자세만 내고,
 base 프레임 변환은 sim2real `object_pose_node`/`cup_pose_relay` 가 이 값으로 한다. 여기 사본은
 vision PC 에서 같은 값을 참조·검증하기 위한 것.
 
