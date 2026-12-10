@@ -12,10 +12,10 @@ import yaml
 from perception_plus_plus_core.head_scan import head_fk
 
 REPO = Path(__file__).resolve().parents[2]
-RL_WS = Path.home() / "rl_ws"  # 12.09: FP++ 는 ~/vision 에 있어 rl_ws 이웃이 아니다
+HOME = Path.home()  # 12.10 배치: urdf 는 ~/r2s, drl_s2r 는 홈 바로 아래
 EXTRINSICS = REPO / "config" / "robot_camera_extrinsics" / "head_extrinsics.yaml"
-URDF = RL_WS / "urdf" / "generated" / "rl" / "openarm_rh56f1_bi_rl.urdf"
-SIM2REAL_SCRIPTS = RL_WS / "sim2real" / "scripts"
+URDF = HOME / "r2s/robot_descriptions" / "generated" / "rl" / "openarm_rh56f1_bi_rl.urdf"
+SIM2REAL_SCRIPTS = HOME / "drl_s2r" / "scripts"
 
 POSES = [(0.0, -20.0), (0.0, -30.0), (15.0, -20.0), (-15.0, -20.0), (30.0, -45.0)]
 
